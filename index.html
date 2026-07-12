@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070b17" />
     <title>Global Converter — Валюты и единицы</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,6 +22,10 @@
         <div class="header-right">
           <div class="clock" id="liveClock">--:--:--</div>
           <div class="status" id="dataStatus">Загрузка курсов...</div>
+          <div class="toolbar">
+            <button id="themeToggle" class="btn btn--ghost" type="button">☀️ Светлая тема</button>
+            <button id="refreshRatesBtn" class="btn btn--ghost" type="button">⟳ Обновить курсы</button>
+          </div>
         </div>
       </header>
 
@@ -34,17 +39,39 @@
           <label>В
             <input id="toCurrencySearch" list="currencyList" placeholder="Начните вводить валюту (EUR, Доллар...)" />
           </label>
+          <label>Точность
+            <select id="precisionSelect">
+              <option value="2">2 знака</option>
+              <option value="4">4 знака</option>
+              <option value="6">6 знаков</option>
+              <option value="8">8 знаков</option>
+            </select>
+          </label>
         </div>
         <datalist id="currencyList"></datalist>
         <div class="row-actions">
-          <button id="swapBtn" class="btn">↔ Поменять местами</button>
+          <button id="swapBtn" class="btn" type="button">↔ Поменять местами</button>
+          <button id="favoriteBtn" class="btn" type="button">★ В избранное</button>
+          <button id="resetBtn" class="btn btn--ghost" type="button">Сбросить</button>
         </div>
         <div id="currencyResult" class="result">—</div>
         <div id="ratesInfo" class="muted">—</div>
+        <div id="errorHint" class="notice" hidden></div>
+        <div class="split-panels">
+          <section>
+            <h2>Избранные пары</h2>
+            <div id="favoritesList" class="chips"></div>
+          </section>
+          <section>
+            <h2>Популярные курсы</h2>
+            <div id="quickRates" class="quick-rates"></div>
+          </section>
+        </div>
       </section>
 
       <section class="card">
         <div class="card__title">📏 Конвертер единиц</div>
+        <div id="unitCategoryCards" class="category-cards"></div>
         <div class="grid units-grid">
           <label>Категория <select id="unitCategory"></select></label>
           <label>Значение <input id="unitAmount" type="number" step="any" value="1" /></label>
@@ -53,8 +80,16 @@
         </div>
         <div id="unitResult" class="result">—</div>
       </section>
+
+      <section class="card">
+        <div class="card__title">🕘 История конвертаций</div>
+        <div class="row-actions">
+          <button id="clearHistoryBtn" class="btn btn--ghost" type="button">Очистить историю</button>
+        </div>
+        <ol id="historyList" class="history-list"></ol>
+      </section>
     </main>
 
-    <script src="script.js"></script>
+    <script type="module" src="src/main.js"></script>
   </body>
 </html>

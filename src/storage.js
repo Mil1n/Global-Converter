@@ -1,0 +1,29 @@
+export const STORAGE_KEYS = {
+  rates: "currency_rates_cache_v1",
+  history: "conversion_history_v1",
+  favorites: "favorite_currency_pairs_v1",
+  theme: "preferred_theme_v1",
+  precision: "preferred_precision_v1"
+};
+
+export function readJson(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    localStorage.removeItem(key);
+    return fallback;
+  }
+}
+
+export function writeJson(key, value) {
+  localStorage.setItem(key, JSON.stringify(value));
+}
+
+export function readString(key, fallback) {
+  return localStorage.getItem(key) || fallback;
+}
+
+export function writeString(key, value) {
+  localStorage.setItem(key, value);
+}
