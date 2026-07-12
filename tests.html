@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Global Converter Tests</title>
+  </head>
+  <body>
+    <pre id="output">Запуск тестов...</pre>
+    <script type="module">
+      import { convertCurrencyAmount } from "./src/currency.js";
+      import { convertUnitValue } from "./src/units.js";
+
+      const tests = [
+        ["валюты USD→EUR", () => convertCurrencyAmount(10, "USD", "EUR", { USD: 1, EUR: 0.9 }) === 9],
+        ["температура C→F", () => convertUnitValue("temperature", 0, "celsius", "fahrenheit") === 32],
+        ["длина км→м", () => convertUnitValue("length", 1, "kilometer", "meter") === 1000],
+        ["объём л→мл", () => convertUnitValue("volume", 1, "liter", "milliliter") === 1000],
+        ["скорость км/ч→м/с", () => Math.abs(convertUnitValue("speed", 36, "kilometer_per_hour", "meter_per_second") - 10) < 0.0001]
+      ];
+
+      const failed = tests.filter(([, run]) => !run()).map(([name]) => name);
+      document.getElementById("output").textContent = failed.length
+        ? `Провалены: ${failed.join(", ")}`
+        : `Все ${tests.length} тестов пройдены.`;
+      if (failed.length) throw new Error(document.getElementById("output").textContent);
+    </script>
+  </body>
+</html>
