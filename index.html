@@ -3,6 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070b17" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
     <title>Global Converter — Валюты и единицы</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,45 +19,101 @@
       <header class="app__header">
         <div>
           <h1>Global Converter</h1>
-          <p class="subtitle">Валюты + единицы, realtime и офлайн-резерв</p>
+          <p class="subtitle" data-i18n="appSubtitle">Валюты + единицы, realtime и офлайн-резерв</p>
         </div>
         <div class="header-right">
           <div class="clock" id="liveClock">--:--:--</div>
           <div class="status" id="dataStatus">Загрузка курсов...</div>
+          <div class="toolbar">
+            <button id="themeToggle" class="btn btn--ghost" type="button" data-i18n="lightTheme">☀️ Светлая тема</button>
+            <button id="refreshRatesBtn" class="btn btn--ghost" type="button" data-i18n="refreshRates">⟳ Обновить курсы</button>
+          </div>
         </div>
       </header>
 
       <section class="card currency-card">
-        <div class="card__title">💱 Конвертер валют</div>
+        <div class="card__title" data-i18n="currencyTitle">💱 Конвертер валют</div>
         <div class="grid currency-grid">
-          <label>Сумма <input id="amount" type="number" min="0" step="any" value="1" /></label>
-          <label>Из
-            <input id="fromCurrencySearch" list="currencyList" placeholder="Начните вводить валюту (USD, Евро...)" />
+          <label><span data-i18n="amount">Сумма</span> <input id="amount" type="number" min="0" step="any" value="1" /></label>
+          <label><span data-i18n="from">Из</span>
+            <input id="fromCurrencySearch" class="currency-input" list="currencyList" placeholder="USD, Евро..." aria-describedby="fromCurrencyHint" />
+            <small id="fromCurrencyHint" class="field-hint"></small>
           </label>
-          <label>В
-            <input id="toCurrencySearch" list="currencyList" placeholder="Начните вводить валюту (EUR, Доллар...)" />
+          <label><span data-i18n="to">В</span>
+            <input id="toCurrencySearch" class="currency-input" list="currencyList" placeholder="EUR, Доллар..." aria-describedby="toCurrencyHint" />
+            <small id="toCurrencyHint" class="field-hint"></small>
+          </label>
+          <label><span data-i18n="precision">Точность</span>
+            <select id="precisionSelect">
+              <option value="2">2 знака</option>
+              <option value="4">4 знака</option>
+              <option value="6">6 знаков</option>
+              <option value="8">8 знаков</option>
+            </select>
           </label>
         </div>
         <datalist id="currencyList"></datalist>
         <div class="row-actions">
-          <button id="swapBtn" class="btn">↔ Поменять местами</button>
+          <button id="swapBtn" class="btn" type="button" data-i18n="swap">↔ Поменять местами</button>
+          <button id="favoriteBtn" class="btn" type="button" data-i18n="favorite">★ В избранное</button>
+          <button id="copyCurrencyBtn" class="btn btn--ghost" type="button" data-i18n="copyCurrency">Скопировать результат</button>
+          <button id="resetBtn" class="btn btn--ghost" type="button" data-i18n="reset">Сбросить</button>
         </div>
         <div id="currencyResult" class="result">—</div>
         <div id="ratesInfo" class="muted">—</div>
+        <div id="errorHint" class="notice" hidden></div>
+        <div class="split-panels">
+          <section>
+            <h2 data-i18n="favorites">Избранные пары</h2>
+            <div id="favoritesList" class="chips"></div>
+          </section>
+          <section id="quickRatesPanel">
+            <h2 data-i18n="popularRates">Популярные курсы</h2>
+            <div id="quickRates" class="quick-rates"></div>
+          </section>
+          <section>
+            <h2 data-i18n="compareTitle">Сравнение валют</h2>
+            <label><span data-i18n="compareHint">Коды через запятую</span><input id="compareCurrencies" value="EUR,GBP,JPY,CNY" /></label>
+            <div id="compareTable" class="compare-table"></div>
+          </section>
+        </div>
       </section>
 
       <section class="card">
-        <div class="card__title">📏 Конвертер единиц</div>
+        <div class="card__title" data-i18n="unitsTitle">📏 Конвертер единиц</div>
+        <div id="unitCategoryCards" class="category-cards"></div>
         <div class="grid units-grid">
-          <label>Категория <select id="unitCategory"></select></label>
-          <label>Значение <input id="unitAmount" type="number" step="any" value="1" /></label>
-          <label>Из <select id="fromUnit"></select></label>
-          <label>В <select id="toUnit"></select></label>
+          <label><span data-i18n="category">Категория</span> <select id="unitCategory"></select></label>
+          <label><span data-i18n="value">Значение</span> <input id="unitAmount" type="number" step="any" value="1" /></label>
+          <label><span data-i18n="from">Из</span> <select id="fromUnit"></select></label>
+          <label><span data-i18n="to">В</span> <select id="toUnit"></select></label>
         </div>
+        <div class="row-actions"><button id="copyUnitBtn" class="btn btn--ghost" type="button" data-i18n="copyUnit">Скопировать результат</button></div>
         <div id="unitResult" class="result">—</div>
       </section>
-    </main>
 
-    <script src="script.js"></script>
+      <section class="card">
+        <div class="card__title" data-i18n="historyTitle">🕘 История конвертаций</div>
+        <div class="row-actions">
+          <button id="exportHistoryBtn" class="btn" type="button" data-i18n="exportCsv">Экспорт CSV</button>
+          <button id="clearHistoryBtn" class="btn btn--ghost" type="button" data-i18n="clearHistory">Очистить историю</button>
+        </div>
+        <ol id="historyList" class="history-list"></ol>
+      </section>
+
+      <section class="card settings-card">
+        <div class="card__title" data-i18n="settingsTitle">⚙️ Настройки</div>
+        <div class="grid settings-grid">
+          <label><span data-i18n="language">Язык</span>
+            <select id="languageSelect"><option value="ru">Русский</option><option value="en">English</option></select>
+          </label>
+          <label><span data-i18n="defaultCurrency">Валюта по умолчанию</span><input id="defaultCurrencyInput" value="USD" maxlength="3" /></label>
+          <label><span data-i18n="historyLimit">Лимит истории</span><input id="historyLimitInput" type="number" min="1" max="50" value="10" /></label>
+          <label class="checkbox"><input id="showQuickRatesToggle" type="checkbox" checked /> <span data-i18n="showQuickRates">Показывать популярные курсы</span></label>
+        </div>
+        <div class="row-actions"><button id="clearAllDataBtn" class="btn btn--ghost" type="button" data-i18n="clearAllData">Очистить все данные</button></div>
+      </section>
+    </main>
+    <script type="module" src="src/main.js"></script>
   </body>
 </html>
