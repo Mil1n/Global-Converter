@@ -1,5 +1,5 @@
 const CACHE_NAME = "global-converter-shell-v1";
-const APP_SHELL = ["./", "./index.html", "./styles.css", "./src/main.js", "./src/currency.js", "./src/storage.js", "./src/units.js"];
+const APP_SHELL = ["./", "./index.html", "./styles.css", "./src/main.js", "./src/currency.js", "./src/storage.js", "./src/units.js", "./src/i18n.js", "./manifest.webmanifest", "./icons/icon.svg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)));

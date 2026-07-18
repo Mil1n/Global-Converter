@@ -7,15 +7,19 @@
   <body>
     <pre id="output">Запуск тестов...</pre>
     <script type="module">
-      import { convertCurrencyAmount } from "./src/currency.js";
+      import { convertCurrencyAmount, DEMO_RATES, suggestCurrencies } from "./src/currency.js";
       import { convertUnitValue } from "./src/units.js";
+      import { messages, t } from "./src/i18n.js";
 
       const tests = [
         ["валюты USD→EUR", () => convertCurrencyAmount(10, "USD", "EUR", { USD: 1, EUR: 0.9 }) === 9],
+        ["demo rates", () => convertCurrencyAmount(10, "USD", "EUR", DEMO_RATES) > 9],
+        ["suggest currencies", () => suggestCurrencies("us", DEMO_RATES).includes("USD")],
         ["температура C→F", () => convertUnitValue("temperature", 0, "celsius", "fahrenheit") === 32],
         ["длина км→м", () => convertUnitValue("length", 1, "kilometer", "meter") === 1000],
         ["объём л→мл", () => convertUnitValue("volume", 1, "liter", "milliliter") === 1000],
-        ["скорость км/ч→м/с", () => Math.abs(convertUnitValue("speed", 36, "kilometer_per_hour", "meter_per_second") - 10) < 0.0001]
+        ["скорость км/ч→м/с", () => Math.abs(convertUnitValue("speed", 36, "kilometer_per_hour", "meter_per_second") - 10) < 0.0001],
+        ["i18n", () => t("en", "reset") === messages.en.reset]
       ];
 
       const failed = tests.filter(([, run]) => !run()).map(([name]) => name);

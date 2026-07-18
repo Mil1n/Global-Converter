@@ -84,3 +84,16 @@ select { text-overflow: ellipsis; }
   .clock, .status { text-align: left; }
   .row-actions .btn, .toolbar .btn { width: 100%; }
 }
+.field-hint { min-height: 1.1rem; color: var(--muted); overflow-wrap: anywhere; }
+.currency-input.is-invalid { border-color: #ef4444; box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.14); }
+.chip--compound { display: inline-flex; align-items: center; gap: 4px; padding: 4px; }
+.chip--compound button { border: 0; color: inherit; background: transparent; cursor: pointer; font-weight: 800; padding: 4px 7px; }
+.chip__remove { border-left: 1px solid rgba(148, 163, 184, 0.28) !important; color: #fca5a5 !important; }
+.link-button { color: var(--text); background: transparent; border: 0; padding: 0; cursor: pointer; font: inherit; font-weight: 700; text-align: left; }
+.link-button:hover { color: var(--accent-2); }
+.compare-table { display: grid; gap: 8px; margin-top: 10px; }
+.compare-row { display: flex; justify-content: space-between; gap: 12px; border: 1px solid rgba(96, 165, 250, 0.24); border-radius: 12px; padding: 9px 11px; background: rgba(96, 165, 250, 0.1); }
+.settings-grid { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.checkbox { display: flex; align-items: center; gap: 8px; }
+.checkbox input { width: auto; }
+[hidden] { display: none !important; }

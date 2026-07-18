@@ -3,7 +3,10 @@ export const STORAGE_KEYS = {
   history: "conversion_history_v1",
   favorites: "favorite_currency_pairs_v1",
   theme: "preferred_theme_v1",
-  precision: "preferred_precision_v1"
+  precision: "preferred_precision_v1",
+  language: "preferred_language_v1",
+  settings: "converter_settings_v1",
+  compareCurrencies: "compare_currencies_v1"
 };
 
 export function readJson(key, fallback) {
