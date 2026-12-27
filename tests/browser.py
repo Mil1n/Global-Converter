@@ -144,7 +144,7 @@ class BrowserTests(unittest.TestCase):
         expect(self.el("html")).to_have_attribute("data-theme", "dark")
         expect(self.el("html")).to_have_attribute("data-accent", "teal")
         expect(self.el("#pageTitle")).to_have_text("Unit converter")
-        expect(self.el("#unitCategoryCards button")).to_have_count(18)
+        expect(self.el("#unitCategoryCards button")).to_have_count(22)
         for card in self.el("#unitCategoryCards button").all():
             card.click()
             expect(self.el("#unitError")).to_be_hidden()
