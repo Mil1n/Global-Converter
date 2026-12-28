@@ -123,3 +123,11 @@ test("cross rates and percentage fee, including zero and invalid inputs", () => 
   for (const rate of [0, -1, Infinity, NaN])
     assert.throws(() => convertCurrencyAmount(1, "USD", "EUR", { USD: 1, EUR: rate }));
 });
+
+test('smart conversion chains are bounded, retain one category and show final amount',()=>{
+ const x=parseQuery('2 h → min → s', DEMO_RATES);
+ assert.equal(x.chain.length,2);assert.equal(x.chain[0].result,120);assert.equal(x.result,7200);
+ near(parseQuery('100 USD → EUR → GBP',DEMO_RATES).result,100*DEMO_RATES.GBP/DEMO_RATES.USD);
+ assert.throws(()=>parseQuery('2 h → min → kg',DEMO_RATES));
+ assert.throws(()=>parseQuery('1 h → min → h → min → h → min → h',DEMO_RATES));
+});
